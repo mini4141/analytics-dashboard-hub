@@ -1,0 +1,9 @@
+# ingest service logs (structured JSON)
+{"time":"2026-12-08T16:36:14.050696511Z","level":"INFO","msg":"incident opened","rule":"error-spike","count":1000}
+{"time":"2026-12-08T16:36:14.050834411Z","level":"INFO","msg":"batch ingested","count":1000}
+{"time":"2026-12-08T16:41:38.948414895Z","level":"INFO","msg":"incident opened","rule":"error-spike","count":1000}
+{"time":"2026-12-08T16:41:38.948504095Z","level":"INFO","msg":"batch ingested","count":1000}
+{"time":"2026-12-08T16:43:13.255297209Z","level":"INFO","msg":"incident opened","rule":"error-spike","count":1000}
+{"time":"2026-12-08T16:43:13.255392409Z","level":"INFO","msg":"batch ingested","count":1000}
+{"time":"2026-12-08T16:44:18.231428736Z","level":"INFO","msg":"incident opened","rule":"error-spike","count":1000}
+{"time":"2026-12-08T16:44:18.231571036Z","level":"INFO","msg":"batch ingested","count":1000}

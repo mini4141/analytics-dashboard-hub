@@ -1,0 +1,8 @@
+web:    {"status":"ok"}
+ingest: {"status":"ok"}
+chart total before: 4000 (last 15 min), open incidents: 0
+POST /events (1,000 events): {"ingested":1000}
+chart total after:  5000, open incidents: 1
+seconds from POST to chart update and incident card: 0.8
+{"incidents":[{"id":6,"rule":"error-spike","opened_at":"2026-12-08T16:44:18.229Z","status":"open","count":"1000"},{"id":5,"rule":"error-spike","opened_at":"2026-12-08T16:43:13.253Z","status":"resolved","count":"1000"},{"id":4,"rule":"error-spike","opened_at":"2026-12-08T16:41:38.943Z","status":"resolved","count":"1000"},{"id":3,"rule":"error-spike","opened_at":"2026-12-08T16:36:14.045Z","status":"resolved","count":"1000"},{"id":2,"rule":"error-spike","opened_at":"2026-12-08T16:30:35.255Z","status":"resolved","count":"1000"},{"id":1,"rule":"error-spike","opened_at":"2026-12-08T16:26:18.814Z","status":"resolved","count":"1000"}]}
+RESULT: chart and incident updated within 10 s

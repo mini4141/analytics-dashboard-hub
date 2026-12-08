@@ -1,0 +1,15 @@
+
+> adh-web@0.1.0 test:visual
+> playwright test -c playwright.visual.config.ts
+
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\visual\storybook.spec.ts:6:3 › story components-eventschart--default matches its snapshot (1.6s)
+  ok 2 tests\visual\storybook.spec.ts:6:3 › story components-eventschart--empty matches its snapshot (818ms)
+  ok 3 tests\visual\storybook.spec.ts:6:3 › story components-statcard--default matches its snapshot (908ms)
+  ok 4 tests\visual\storybook.spec.ts:6:3 › story components-button--primary matches its snapshot (775ms)
+  ok 5 tests\visual\storybook.spec.ts:6:3 › story components-button--ghost matches its snapshot (854ms)
+  ok 6 tests\visual\storybook.spec.ts:6:3 › story components-filterbar--default matches its snapshot (821ms)
+
+  6 passed (9.1s)

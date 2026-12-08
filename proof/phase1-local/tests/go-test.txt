@@ -1,0 +1,4 @@
+=== RUN   TestBreach
+--- PASS: TestBreach (0.00s)
+PASS
+ok  	github.com/mini4141/analytics-dashboard-hub/ingest	0.006s

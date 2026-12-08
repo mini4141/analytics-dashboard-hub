@@ -1,0 +1,15 @@
+# curl http://localhost:3000/api/healthz
+{"status":"ok"}
+
+# curl http://localhost:3000/api/rules
+{"rules":[{"id":1,"name":"error-spike","event_name":"error","threshold":500,"window_seconds":60}]}
+
+# curl http://localhost:3000/api/incidents
+{"incidents":[{"id":6,"rule":"error-spike","opened_at":"2026-12-08T16:44:18.229Z","status":"open","count":"1000"},{"id":5,"rule":"error-spike","opened_at":"2026-12-08T16:43:13.253Z","status":"resolved","count":"1000"},{"id":4,"rule":"error-spike","opened_at":"2026-12-08T16:41:38.943Z","status":"resolved","count":"1000"},{"id":3,"rule":"error-spike","opened_at":"2026-12-08T16:36:14.045Z","status":"resolved","count":"1000"},{"id":2,"rule":"error-spike","opened_at":"2026-12-08T16:30:35.255Z","status":"resolved","count":"1000"},{"id":1,"rule":"error-spike","opened_at":"2026-12-08T16:26:18.814Z","status":"resolved","count":"1000"}]}
+
+# curl http://localhost:3000/api/stats
+{"events":[{"name":"error","count":6243},{"name":"page_view","count":4156},{"name":"signup","count":786}]}
+
+# curl http://localhost:3000/api/series?name=error&range=15
+{"points":[{"t":"16:30","c":1000},{"t":"16:36","c":1000},{"t":"16:41","c":1000},{"t":"16:43","c":1000},{"t":"16:44","c":1000}],"total":5000}
+

@@ -1,0 +1,16 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="9.114347">
+<testsuite name="storybook.spec.ts" timestamp="2026-12-08T16:38:32.849Z" hostname="" tests="6" failures="0" skipped="0" time="5.744" errors="0">
+<testcase name="story components-eventschart--default matches its snapshot" classname="storybook.spec.ts" time="1.568">
+</testcase>
+<testcase name="story components-eventschart--empty matches its snapshot" classname="storybook.spec.ts" time="0.818">
+</testcase>
+<testcase name="story components-statcard--default matches its snapshot" classname="storybook.spec.ts" time="0.908">
+</testcase>
+<testcase name="story components-button--primary matches its snapshot" classname="storybook.spec.ts" time="0.775">
+</testcase>
+<testcase name="story components-button--ghost matches its snapshot" classname="storybook.spec.ts" time="0.854">
+</testcase>
+<testcase name="story components-filterbar--default matches its snapshot" classname="storybook.spec.ts" time="0.821">
+</testcase>
+</testsuite>
+</testsuites>

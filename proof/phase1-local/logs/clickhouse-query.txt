@@ -1,0 +1,29 @@
+# SELECT name, count() FROM events GROUP BY name
+   ┌─name──────┬─events─┐
+1. │ error     │   6243 │
+2. │ page_view │   4156 │
+3. │ signup    │    786 │
+   └───────────┴────────┘
+
+# events per minute, last 5 minutes
+   ┌──────────────minute─┬─events─┐
+1. │ 2026-12-08 16:41:00 │   1000 │
+2. │ 2026-12-08 16:43:00 │   1000 │
+3. │ 2026-12-08 16:44:00 │   1000 │
+   └─────────────────────┴────────┘
+
+# Postgres: rules and incidents
+ id |    name     | event_name | threshold | window_seconds 
+----+-------------+------------+-----------+----------------
+  1 | error-spike | error      |       500 |             60
+(1 row)
+
+ id |    rule     |           opened_at           |  status  | count 
+----+-------------+-------------------------------+----------+-------
+  6 | error-spike | 2026-12-08 16:44:18.229718+00 | open     |  1000
+  5 | error-spike | 2026-12-08 16:43:13.25332+00  | resolved |  1000
+  4 | error-spike | 2026-12-08 16:41:38.943178+00 | resolved |  1000
+  3 | error-spike | 2026-12-08 16:36:14.045443+00 | resolved |  1000
+  2 | error-spike | 2026-12-08 16:30:35.255129+00 | resolved |  1000
+(5 rows)
+
