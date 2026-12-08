@@ -1,0 +1,3 @@
+# AI usage
+
+Claude Code wrote most of the first draft of the code, the Terraform and the scripts from `SPECS.md`. Every layer was then run and read: type check, Vitest, the Go test, Storybook visual snapshots and the Playwright flow all run in `scripts/test-all.sh`, and CI repeats them on Linux. Bugs found that way were fixed by hand-checked changes (for example the ClickHouse healthcheck resolving to IPv6, and Storybook's JSX runtime). Cloud behaviour was checked by a smoke test against the deployed endpoints, and the cloud resources were destroyed and verified gone with `scripts/verify-destroyed.sh`. Screenshots are produced by script, not by hand.

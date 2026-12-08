@@ -74,3 +74,9 @@ func (c *CH) Total(ctx context.Context) (int64, error) {
 func newCH(url, user, pass string) *CH {
 	return &CH{URL: strings.TrimRight(url, "/"), User: user, Password: pass, HTTP: &http.Client{Timeout: 20 * time.Second}}
 }
+
+// Export writes the events table as CSV into ClickHouse's user_files directory (an Azure Files share in the cloud).
+func (c *CH) Export(ctx context.Context, file string) error {
+	_, err := c.do(ctx, "INSERT INTO FUNCTION file('"+file+"', 'CSV') SELECT * FROM events SETTINGS engine_file_truncate_on_insert = 1", nil, nil)
+	return err
+}

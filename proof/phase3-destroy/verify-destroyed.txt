@@ -1,0 +1,10 @@
+verify-destroyed 2026-12-08T18:14:07Z (subscription id redacted)
+ok    resource group rg-analytics-dashboard-hub exists: false
+ok    PostgreSQL flexible servers: none
+ok    Container Apps environments: none
+ok    Container Apps: none
+ok    Container registries: none
+ok    Storage accounts: none
+ok    Any resource tagged Project=analytics-dashboard-hub: none
+ok    Log Analytics workspaces (incl. soft-deleted): none
+RESULT: nothing billable left

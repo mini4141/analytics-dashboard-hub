@@ -1,0 +1,44 @@
+# az resource list -g rg-analytics-dashboard-hub
+Name                                             Location
+-----------------------------------------------  -------------
+acradh5abr5                                      southeastasia
+stadh5abr5                                       southeastasia
+adh.private.postgres.database.azure.com          global
+log-analytics-dashboard-hub                      southeastasia
+vnet-analytics-dashboard-hub                     southeastasia
+adh.private.postgres.database.azure.com/pg-link  global
+appi-analytics-dashboard-hub                     southeastasia
+cae-analytics-dashboard-hub                      southeastasia
+psql-adh-5abr5                                   southeastasia
+ca-clickhouse                                    southeastasia
+Application Insights Smart Detection             global
+ca-ingest                                        southeastasia
+ca-web                                           southeastasia
+
+# Container Apps
+Name           Fqdn                                                                              External    Replicas
+-------------  --------------------------------------------------------------------------------  ----------  ----------
+ca-clickhouse  ca-clickhouse.internal.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io  False       1
+ca-ingest      ca-ingest.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io               True        1
+ca-web         ca-web.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io                  True        1
+
+# PostgreSQL flexible server (private access only)
+Name            Sku               Version    Public    Subnet
+--------------  ----------------  ---------  --------  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+psql-adh-5abr5  Standard_D2ds_v4  16         Disabled  /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-analytics-dashboard-hub/providers/Microsoft.Network/virtualNetworks/vnet-analytics-dashboard-hub/subnets/snet-pg
+
+# Azure Files share (ClickHouse user_files) listing
+Name                   Content Length    Type    Last Modified
+---------------------  ----------------  ------  -------------------------
+access/                                  dir     2026-12-08T17:10:03+00:00
+data/                                    dir     2026-12-08T17:10:03+00:00
+events-seed.csv        240166            file    2026-12-08T17:39:25+00:00
+flags/                                   dir     2026-12-08T17:10:03+00:00
+format_schemas/                          dir     2026-12-08T17:10:02+00:00
+metadata/                                dir     2026-12-08T17:10:03+00:00
+metadata_dropped/                        dir     2026-12-08T17:10:03+00:00
+preprocessed_configs/                    dir     2026-12-08T17:10:02+00:00
+store/                                   dir     2026-12-08T17:10:03+00:00
+tmp/                                     dir     2026-12-08T17:10:02+00:00
+user_files/                              dir     2026-12-08T17:10:02+00:00
+uuid                   36                file    2026-12-08T17:10:02+00:00

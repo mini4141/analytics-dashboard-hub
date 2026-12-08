@@ -1,0 +1,8 @@
+# ingest service logs on Azure (structured JSON)
+2026-12-08T17:39:24.6001028Z stdout F {"time":"2026-12-08T17:39:24.599678494Z","level":"INFO","msg":"exported events to the file share","file":"events-seed.csv"}
+2026-12-08T17:39:52.8008864Z stdout F {"time":"2026-12-08T17:39:52.800630074Z","level":"INFO","msg":"incident opened","rule":"error-spike","count":1000}
+2026-12-08T17:39:52.8009184Z stdout F {"time":"2026-12-08T17:39:52.800687675Z","level":"INFO","msg":"batch ingested","count":1000}
+2026-12-08T17:41:02.9098029Z stdout F {"time":"2026-12-08T17:41:02.909588056Z","level":"INFO","msg":"incident opened","rule":"error-spike","count":1000}
+2026-12-08T17:41:02.9098381Z stdout F {"time":"2026-12-08T17:41:02.909616356Z","level":"INFO","msg":"batch ingested","count":1000}
+2026-12-08T17:42:08.8123492Z stdout F {"time":"2026-12-08T17:42:08.812159531Z","level":"INFO","msg":"incident opened","rule":"error-spike","count":1000}
+2026-12-08T17:42:08.8125000Z stdout F {"time":"2026-12-08T17:42:08.812197631Z","level":"INFO","msg":"batch ingested","count":1000}

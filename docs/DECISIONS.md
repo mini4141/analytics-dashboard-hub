@@ -10,3 +10,5 @@
 - 2026-12-08: Playwright uses the installed Chrome locally (`PW_CHANNEL=chrome`) and bundled Chromium in CI.
 - 2026-12-08: Storybook static build is hosted on Azure Blob static website (the "Static Web Apps or Blob static hosting" item).
 - 2026-12-08: `jsx: preserve` stays in tsconfig for Next.js; Storybook's Vite config switches esbuild to the automatic JSX runtime.
+- 2026-12-09: PostgreSQL B1ms and B2s returned SkuNotAvailable in southeastasia for this subscription; using General Purpose D2ds_v4. Container Apps subnet is delegated to Microsoft.App/environments (required by the service).
+- 2026-12-09: ClickHouse data on Azure Files failed (`rename: Permission denied` on the SMB share, MergeTree renames directories). Data directory is now an EmptyDir volume; the Azure Files share is mounted as ClickHouse user_files and receives a CSV export of the events table from the ingest service. PostgreSQL B2s also returned SkuNotAvailable; General Purpose D2ds_v4 works (about USD 0.15/h).

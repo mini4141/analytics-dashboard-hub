@@ -76,6 +76,13 @@ resource "azurerm_subnet" "aca" {
   resource_group_name  = azurerm_resource_group.rg.name
   virtual_network_name = azurerm_virtual_network.vnet.name
   address_prefixes     = ["10.20.0.0/23"]
+  delegation {
+    name = "aca"
+    service_delegation {
+      name    = "Microsoft.App/environments"
+      actions = ["Microsoft.Network/virtualNetworks/subnets/join/action"]
+    }
+  }
 }
 
 resource "azurerm_subnet" "pg" {
@@ -112,7 +119,7 @@ resource "azurerm_postgresql_flexible_server" "pg" {
   location                      = azurerm_resource_group.rg.location
   resource_group_name           = azurerm_resource_group.rg.name
   version                       = "16"
-  sku_name                      = "B_Standard_B1ms"
+  sku_name                      = "GP_Standard_D2ds_v4"
   storage_mb                    = 32768
   backup_retention_days         = 7 # the service minimum
   geo_redundant_backup_enabled  = false
@@ -173,7 +180,8 @@ resource "azurerm_container_app_environment_storage" "ch" {
   access_mode                  = "ReadWrite"
 }
 
-# ClickHouse: the upstream image, data on the Azure Files share, reached over internal ingress.
+# ClickHouse: the upstream image. Table data is on an ephemeral volume (MergeTree renames directories, which SMB refuses);
+# the Azure Files share is mounted as user_files and receives CSV exports from the ingest service.
 resource "azurerm_container_app" "clickhouse" {
   name                         = "ca-clickhouse"
   container_app_environment_id = azurerm_container_app_environment.env.id
@@ -190,7 +198,11 @@ resource "azurerm_container_app" "clickhouse" {
     min_replicas = 1
     max_replicas = 1
     volume {
-      name          = "data"
+      name         = "data"
+      storage_type = "EmptyDir"
+    }
+    volume {
+      name          = "exports"
       storage_type  = "AzureFile"
       storage_name  = azurerm_container_app_environment_storage.ch.name
       mount_options = "uid=101,gid=101,file_mode=0777,dir_mode=0777,nobrl,mfsymlinks"
@@ -219,6 +231,10 @@ resource "azurerm_container_app" "clickhouse" {
       volume_mounts {
         name = "data"
         path = "/var/lib/clickhouse"
+      }
+      volume_mounts {
+        name = "exports"
+        path = "/var/lib/clickhouse/user_files"
       }
     }
   }
@@ -294,6 +310,10 @@ resource "azurerm_container_app" "ingest" {
       }
       env {
         name  = "SEED"
+        value = "true"
+      }
+      env {
+        name  = "CLICKHOUSE_EXPORT"
         value = "true"
       }
     }

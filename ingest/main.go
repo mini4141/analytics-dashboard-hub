@@ -156,6 +156,13 @@ func main() {
 			log.Error("seed", "err", err)
 		}
 	}
+	if os.Getenv("CLICKHOUSE_EXPORT") == "true" {
+		if err := s.ch.Export(ctx, "events-seed.csv"); err != nil {
+			log.Error("export", "err", err)
+		} else {
+			log.Info("exported events to the file share", "file", "events-seed.csv")
+		}
+	}
 	go func() {
 		for range time.Tick(5 * time.Second) {
 			s.evaluate(ctx)

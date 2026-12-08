@@ -1,0 +1,15 @@
+# Application Insights: custom event EventsIngested sent by the Go service (REST query)
+[
+  [
+    "2026-12-08T17:41:02.9096754Z",
+    "EventsIngested",
+    1000,
+    "ingest"
+  ],
+  [
+    "2026-12-08T17:39:52.8007618Z",
+    "EventsIngested",
+    1000,
+    "ingest"
+  ]
+]

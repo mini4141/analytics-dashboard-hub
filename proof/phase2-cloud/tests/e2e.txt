@@ -1,0 +1,11 @@
+
+> adh-web@0.1.0 test:e2e
+> playwright test -c playwright.config.ts
+
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\e2e\dashboard.spec.ts:5:1 › 1,000 events posted to the Go ingest service show up as a chart update and an incident card (3.5s)
+  ok 2 tests\e2e\dashboard.spec.ts:23:1 › changing the filter refetches the series with the new name (888ms)
+
+  2 passed (6.5s)

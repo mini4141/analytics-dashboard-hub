@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="6.495064">
+<testsuite name="dashboard.spec.ts" timestamp="2026-12-08T17:43:18.953Z" hostname="" tests="2" failures="0" skipped="0" time="4.338" errors="0">
+<testcase name="1,000 events posted to the Go ingest service show up as a chart update and an incident card" classname="dashboard.spec.ts" time="3.45">
+</testcase>
+<testcase name="changing the filter refetches the series with the new name" classname="dashboard.spec.ts" time="0.888">
+</testcase>
+</testsuite>
+</testsuites>

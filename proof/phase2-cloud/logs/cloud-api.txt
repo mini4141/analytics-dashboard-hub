@@ -1,0 +1,15 @@
+# curl https://ca-web.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io/api/healthz
+{"status":"ok"}
+
+# curl https://ca-web.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io/api/rules
+{"rules":[{"id":1,"name":"error-spike","event_name":"error","threshold":500,"window_seconds":60}]}
+
+# curl https://ca-web.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io/api/incidents
+{"incidents":[{"id":3,"rule":"error-spike","opened_at":"2026-12-08T17:42:08.805Z","status":"open","count":"1000"},{"id":2,"rule":"error-spike","opened_at":"2026-12-08T17:41:02.901Z","status":"resolved","count":"1000"},{"id":1,"rule":"error-spike","opened_at":"2026-12-08T17:39:52.793Z","status":"resolved","count":"1000"}]}
+
+# curl https://ca-web.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io/api/stats
+{"events":[{"name":"error","count":3243},{"name":"page_view","count":4156},{"name":"signup","count":786}]}
+
+# curl https://ca-web.gentlemeadow-e8de6610.southeastasia.azurecontainerapps.io/api/series?name=error&range=15
+{"points":[{"t":"17:27","c":1},{"t":"17:30","c":1},{"t":"17:31","c":3},{"t":"17:32","c":2},{"t":"17:33","c":2},{"t":"17:35","c":1},{"t":"17:36","c":3},{"t":"17:37","c":3},{"t":"17:38","c":2},{"t":"17:39","c":1000},{"t":"17:41","c":1000},{"t":"17:42","c":1000}],"total":3018}
+
