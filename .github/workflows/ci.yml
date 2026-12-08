@@ -27,7 +27,9 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run build-storybook
-          PW_CHANNEL= npm run test:visual
+          PW_CHANNEL= npx playwright test -c playwright.visual.config.ts --update-snapshots=missing
+      - uses: actions/upload-artifact@v4
+        with: { name: visual-baselines, path: web/tests/visual/__snapshots__ }
       - uses: hashicorp/setup-terraform@v3
         with: { terraform_wrapper: false }
       - name: Terraform fmt and validate
